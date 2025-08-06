@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bueñuelos Lyah"</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Bueñuelos Lyah"</h1>
+        <p>Tu comida favorita, lista para llevar</p>
+    </header>
+
+    <main>
+        <div id="logged-in-content" style="display: none;">
+            <p id="welcome-message"></p>
+        
+            <section class="menu">
+                <h2>Nuestro Menú</h2>
+                <div class="menu-grid">
+                    <div class="platillo">
+                        <img src="buñuelo2.jpeg" alt="Buñuelo">
+                        <div class="platillo-info">
+                            <h3>Boli-buñuelos</h3>
+                            <p>Deliciosos Bueñuelo, bañado en miel</p>
+                            <span class="precio" data-precio="10.00">C$10.00</span>
+                            <button class="add-to-cart-btn" data-nombre="Bueñuelo" data-precio="10.00">Añadir al Pedido</button>
+                        </div>
+                    </div>
+                    <div class="platillo">
+                        <img src="buñuelo2.jpeg" alt="Buñuelos">
+                        <div class="platillo-info">
+                            <h3>Buñi-Personal</h3>
+                            <p>5 buñuelos</p>
+                            <span class="precio" data-precio="8.50">C$5</span>
+                            <button class="add-to-cart-btn" data-nombre="Buñuelos" data-precio="5">Añadir al Pedido</button>
+                        </div>
+                    </div>
+                    <div class="platillo">
+                        <img src="arroz-leche.jpeg" alt="Arroz-Leche">
+                        <div class="platillo-info">
+                            <h3>Arroz con leche</h3>
+                            <p>Postre de arroz con leche</p>
+                            <span class="precio" data-precio="70">C$70</span>
+                            <button class="add-to-cart-btn" data-nombre="Arroz-Leche" data-precio="70">Añadir al Pedido</button>
+                        </div>
+                    </div>
+                    <div class="platillo">
+                        <img src="tres-leches.jpg" alt="tres-leches">
+                        <div class="platillo-info">
+                            <h3>Tres-Leches</h3>
+                            <p>Delicioso Tres-leches </p>
+                            <span class="precio" data-precio="70">C$80</span>
+                            <button class="add-to-cart-btn" data-nombre="tres-leches" data-precio="70">Añadir al Pedido</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="menu postres">
+                <h2>Nuestros Postres</h2>
+                <div class="menu-grid">
+                    <div class="platillo">
+                        <img src="PANCAKE.jpg">
+                        <div class="platillo-info">
+                            <h3>Manuelitas Nicaragüenses</h3>
+                            <p>Deliciosos Manuelas bañadas en miel, un clásico nicaragüense.</p>
+                            <span class="precio" data-precio="35">C$35</span>
+                            <button class="add-to-cart-btn" data-nombre="Manuelitas Nicaragüenses" data-precio="35">Añadir al Pedido</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="pedido-summary">
+                <h2>Tu Pedido</h2>
+                <ul id="cart-items">
+                </ul>
+                <p id="cart-total">Total: $0.00</p>
+                
+                <div id="address-form">
+                    <h3>Dirección de Envío</h3>
+                    <input type="text" id="user-address" placeholder="Ej: Calle 123, Casa #45, Managua" required>
+                </div>
+                
+                <button id="send-order-btn">Enviar Pedido</button>
+                <div class="logout-container">
+                    <button id="logout-btn">Cerrar Sesión</button>
+                </div>
+            </section>
+        </div>
+
+        <div id="admin-panel" style="display: none;">
+            <h2>Panel de Administrador</h2>
+            <div id="total-revenue">
+                <h3>Ganancias Totales: <span>C$0.00</span></h3>
+            </div>
+            
+            <section class="user-status-section">
+                <h2>Estado de Usuarios</h2>
+                <ul id="users-status-list">
+                    <li>Cargando usuarios...</li>
+                </ul>
+            </section>
+
+            <div id="orders-list">
+                <h3>Pedidos Recientes</h3>
+                <p>No hay pedidos pendientes.</p>
+            </div>
+            <div class="logout-container">
+                <button id="logout-btn-admin">Cerrar Sesión</button>
+            </div>
+        </div>
+          
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Comidería "buenueloslyah". Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-database.js"></script>
+    
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBcBI4Q0kImdcn8YJ6d5SiCjAMDnYg7pr0",
+            authDomain: "buenueloslyahnica.firebaseapp.com",
+            projectId: "buenueloslyahnica",
+            storageBucket: "buenueloslyahnica.firebasestorage.app",
+            messagingSenderId: "313126792433",
+            appId: "1:313126792433:web:b0e14df553ac5e5877cd50",
+            measurementId: "G-3TLB90L17H"
+        };
+        firebase.initializeApp(firebaseConfig);
+    </script>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,521 @@
+/* Estilos generales */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #0d0d0d;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: linear-gradient(to right, #0d0d0d, #2a0a2a, #0d0d0d);
+    border-bottom: 2px solid #ff00ff;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
+}
+
+header h1 {
+    font-size: 3.5rem;
+    color: #ff00ff;
+    text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff;
+}
+
+header p {
+    font-size: 1.2rem;
+    color: #00ffff;
+    text-shadow: 0 0 5px #00ffff;
+}
+
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+section {
+    margin-bottom: 3rem;
+}
+
+/* Estilos para el login y el mensaje de bienvenida */
+#welcome-message {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ff00ff;
+    text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff;
+    text-align: center;
+    margin-bottom: 2rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Estilos de las secciones de menú */
+.menu h2, .pedido-summary h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    color: #ff00ff;
+    text-shadow: 0 0 5px #ff00ff;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #ff00ff;
+    padding-bottom: 1rem;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.platillo {
+    background-color: #1a1a1a;
+    border: 2px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+.platillo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+    border-color: #00ffff;
+}
+
+.platillo img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 2px solid #333;
+}
+
+.platillo-info {
+    padding: 1rem;
+}
+
+.platillo h3 {
+    margin-top: 0;
+    color: #00ffff;
+    text-shadow: 0 0 5px #00ffff;
+}
+
+.platillo p {
+    color: #ccc;
+}
+
+.precio {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #00ff00;
+    text-shadow: 0 0 5px #00ff00;
+    margin: 1rem 0;
+}
+
+.add-to-cart-btn {
+    background-color: transparent;
+    color: #00ffff;
+    border: 2px solid #00ffff;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+}
+
+.add-to-cart-btn:hover {
+    background-color: #00ffff;
+    color: #0d0d0d;
+    box-shadow: 0 0 10px #00ffff;
+}
+
+/* Estilos para el resumen del pedido */
+.pedido-summary {
+    background-color: #1a1a1a;
+    padding: 2rem;
+    border-radius: 8px;
+    border: 2px solid #333;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.1);
+}
+
+.pedido-summary ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.pedido-summary li {
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+    color: #ccc;
+}
+
+#cart-total {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #00ff00;
+    text-shadow: 0 0 5px #00ff00;
+    margin-top: 1rem;
+    text-align: right;
+}
+
+#send-order-btn {
+    background-color: transparent;
+    color: #00ff00;
+    border: 2px solid #00ff00;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+#send-order-btn:hover {
+    background-color: #00ff00;
+    color: #0d0d0d;
+    box-shadow: 0 0 10px #00ff00;
+}
+
+/* Estilos para el panel de administrador */
+#admin-panel {
+    background-color: #1a1a1a;
+    padding: 2rem;
+    border-radius: 8px;
+    border: 2px solid #333;
+}
+
+#orders-list {
+    margin-top: 2rem;
+}
+
+.order-card {
+    background-color: #222;
+    border: 2px solid #444;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+.order-card h3 {
+    margin-top: 0;
+    color: #ff00ff;
+    text-shadow: 0 0 5px #ff00ff;
+}
+
+.order-card p {
+    margin: 0.5rem 0;
+    color: #ccc;
+}
+
+.order-card strong {
+    color: #00ffff;
+}
+
+.order-card ul {
+    list-style-type: none;
+    padding: 0;
+    margin-top: 1rem;
+}
+
+.order-card li {
+    padding: 5px 0;
+    border-bottom: 1px dashed #444;
+    color: #eee;
+}
+
+.order-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Estilo para el botón de actualizar estado */
+.update-status-btn {
+    background-color: transparent;
+    color: #00ffff;
+    border: 2px solid #00ffff;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+    flex-grow: 1;
+}
+
+.update-status-btn:hover {
+    background-color: #00ffff;
+    color: #0d0d0d;
+    box-shadow: 0 0 10px #00ffff;
+}
+
+/* Estilo para el botón de eliminar */
+.delete-order-btn {
+    background-color: transparent;
+    color: #ff00ff;
+    border: 2px solid #ff00ff;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 5px rgba(255, 0, 255, 0.5);
+    flex-grow: 1;
+}
+
+.delete-order-btn:hover {
+    background-color: #ff00ff;
+    color: #0d0d0d;
+    box-shadow: 0 0 10px #ff00ff;
+}
+
+/* Estilos para el total de ganancias */
+#total-revenue {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    border-radius: 8px;
+    background-color: #1a1a1a;
+    border: 2px solid #333;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+#total-revenue h3 {
+    font-size: 2rem;
+    color: #ff00ff;
+    text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff;
+    margin: 0;
+}
+
+#total-revenue h3 span {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #00ff00;
+    text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00;
+}
+
+#total-revenue:hover {
+    border-color: #00ffff;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+    transform: scale(1.02);
+    transition: all 0.3s ease-in-out;
+}
+
+/* Estilos para el campo de dirección */
+#address-form h3 {
+    color: #00ffff;
+    text-shadow: 0 0 5px #00ffff;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+#user-address {
+    width: 100%;
+    padding: 12px;
+    background: #0d0d0d;
+    border: 2px solid #333;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#user-address:focus {
+    outline: none;
+    border-color: #00ffff;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+}
+
+/* Estilos para centrar el botón de cerrar sesión */
+.logout-container {
+    text-align: center;
+    margin-top: 4rem;
+    margin-bottom: 2rem;
+}
+
+.logout-container button {
+    background-color: transparent;
+    color: #ff00ff;
+    border: 2px solid #ff00ff;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 5px rgba(255, 0, 255, 0.5);
+}
+
+.logout-container button:hover {
+    background-color: #ff00ff;
+    color: #0d0d0d;
+    box-shadow: 0 0 10px #ff00ff;
+}
+
+footer {
+    text-align: center;
+    padding: 1rem;
+    border-top: 2px solid #ff00ff;
+    color: #ccc;
+    font-size: 0.9rem;
+    margin-top: 4rem;
+}
+
+/* --- Media Queries para hacer la página responsive --- */
+
+/* Pantallas más pequeñas (móviles) */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5rem;
+    }
+
+    header p {
+        font-size: 1rem;
+    }
+
+    .menu h2, .pedido-summary h2, #welcome-message {
+        font-size: 2rem;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .platillo img {
+        height: 150px;
+    }
+
+    .platillo-info h3 {
+        font-size: 1.2rem;
+    }
+    
+    .pedido-summary {
+        padding: 1rem;
+    }
+
+    #cart-total {
+        font-size: 1.5rem;
+    }
+
+    #send-order-btn, .logout-container button {
+        padding: 10px 15px;
+        font-size: 1rem;
+    }
+
+    .order-card {
+        padding: 1rem;
+    }
+
+    .order-card h3 {
+        font-size: 1.2rem;
+    }
+
+    .update-status-btn, .delete-order-btn {
+        font-size: 0.8rem;
+        padding: 6px 12px;
+    }
+}
+
+/* Pantallas aún más pequeñas */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    header p {
+        font-size: 0.9rem;
+    }
+
+    .menu h2, .pedido-summary h2, #welcome-message {
+        font-size: 1.5rem;
+    }
+    
+    .platillo-info h3 {
+        font-size: 1.1rem;
+    }
+    
+    .platillo p {
+        font-size: 0.9rem;
+    }
+    
+    .precio {
+        font-size: 1.2rem;
+    }
+    
+    #total-revenue h3 {
+        font-size: 1.5rem;
+    }
+    
+    #total-revenue h3 span {
+        font-size: 1.8rem;
+    }
+}
+
+/* Estilos para la nueva sección de estado de usuarios */
+.user-status-section {
+    margin-top: 3rem;
+    padding: 2rem;
+    background-color: #1a1a1a;
+    border: 2px solid #333;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.1);
+}
+
+.user-status-section h2 {
+    font-size: 2rem;
+    color: #00ffff;
+    text-shadow: 0 0 5px #00ffff;
+    border-bottom: 2px solid #00ffff;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+
+#users-status-list {
+    list-style: none;
+    padding: 0;
+}
+
+#users-status-list li {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background-color: #222;
+    border-radius: 4px;
+    border: 1px solid #444;
+    transition: all 0.3s ease;
+}
+
+#users-status-list li:hover {
+    background-color: #2a2a2a;
+    transform: translateX(5px);
+}
+
+.status-online {
+    color: #00ff00; /* Verde neón para activo */
+    font-weight: bold;
+}
+
+.status-offline {
+    color: #ff00ff; /* Magenta neón para inactivo */
+    font-weight: bold;
+}

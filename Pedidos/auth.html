@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso - Comidería "Sabor Casero"</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Puedes mover estos estilos a tu archivo styles.css si lo prefieres */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            background-color: #0d0d0d;
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+            background-color: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+        }
+
+        .auth-container h2 {
+            text-align: center;
+            color: #00ffff;
+            text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff;
+            margin-bottom: 2rem;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .auth-form input {
+            padding: 12px;
+            background: #0d0d0d;
+            border: 2px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .auth-form button {
+            background: #2a2a2a;
+            color: #fff;
+            border: 2px solid #00ff00;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-shadow: 0 0 5px #fff;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.4);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+        }
+
+        .auth-form button:hover {
+            background-color: #00ff00;
+            color: #000;
+            text-shadow: none;
+            box-shadow: 0 0 20px #00ff00;
+        }
+
+        .toggle-link {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .toggle-link a {
+            color: #00ffff;
+            text-decoration: none;
+            text-shadow: 0 0 3px #00ffff;
+            transition: text-shadow 0.3s ease;
+        }
+
+        .toggle-link a:hover {
+            text-shadow: 0 0 8px #00ffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div id="login-form-container">
+            <h2>Ingresar a tu cuenta</h2>
+            <form id="login-form" class="auth-form">
+                <input type="email" id="login-email" placeholder="Correo electrónico" required>
+                <input type="password" id="login-password" placeholder="Contraseña" required>
+                <button type="submit">Iniciar Sesión</button>
+            </form>
+            <p class="toggle-link">¿No tienes una cuenta? <a href="#" id="show-register-link">Regístrate aquí</a></p>
+        </div>
+
+        <div id="register-form-container" style="display: none;">
+            <h2>Crear una cuenta nueva</h2>
+            <form id="register-form" class="auth-form">
+                <input type="email" id="register-email" placeholder="Correo electrónico" required>
+                <input type="password" id="register-password" placeholder="Contraseña" required>
+                <button type="submit">Registrarse</button>
+            </form>
+            <p class="toggle-link">¿Ya tienes una cuenta? <a href="#" id="show-login-link">Inicia sesión</a></p>
+        </div>
+    </div>
+    
+        <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-auth.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-firestore.js"></script>
+    
+    <script>
+                const firebaseConfig = {
+            apiKey: "AIzaSyBcBI4Q0kImdcn8YJ6d5SiCjAMDnYg7pr0",
+            authDomain: "buenueloslyahnica.firebaseapp.com",
+            projectId: "buenueloslyahnica",
+            storageBucket: "buenueloslyahnica.firebasestorage.app",
+            messagingSenderId: "313126792433",
+            appId: "1:313126792433:web:b0e14df553ac5e5877cd50",
+            measurementId: "G-3TLB90L17H"
+            };
+        firebase.initializeApp(firebaseConfig);
+    </script>
+
+    <script src="auth.js"></script>
+</body>
+</html>
